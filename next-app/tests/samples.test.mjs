@@ -89,3 +89,12 @@ test("bundled sample library is a fallback only before an explicit owner save",(
  assert.equal(publicSampleAssetUrl(sample.pdf),"/assets/drawing-samples/2026-12-22/sample.pdf");
  assert.equal(publicSampleAssetUrl("https://example.org/assets/drawing-samples/2026-12-22/sample.pdf"), "https://example.org/assets/drawing-samples/2026-12-22/sample.pdf");
 });
+
+test("complete booklets and service drawings have verified preview labels and page references",()=>{
+ const sample={id:"one",title:"Booklet",discipline:"booklet",marla:20,level:"GF",description:"Sample",pdf:"https://renderline.pk/sample.pdf",previews:["https://renderline.pk/one.webp","https://renderline.pk/two.webp"],pageCount:30,previewPages:[2,7],previewLabels:["Elevation","Working plan"]};
+ assert.equal(validSamples([sample]),true);
+ assert.equal(validSamples([{...sample,discipline:"mep"}]),true);
+ assert.equal(validSamples([{...sample,previewPages:[2,31]}]),false);
+ assert.equal(validSamples([{...sample,previewPages:[2,2]}]),false);
+ assert.equal(validSamples([{...sample,previewLabels:["Only one"]}]),false);
+});

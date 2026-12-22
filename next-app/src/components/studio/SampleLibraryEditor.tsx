@@ -64,7 +64,9 @@ export default function SampleLibraryEditor({
                   })
                 }
               >
+                <option value="booklet">Complete drawing booklet</option>
                 <option value="working">Architectural working</option>
+                <option value="mep">Electrical, plumbing and drainage</option>
                 <option value="structure">Structure</option>
                 <option value="submission">Submission</option>
               </select>
@@ -104,7 +106,7 @@ export default function SampleLibraryEditor({
             </label>
             <label>
               PDF page count (optional)
-              <input type="number" min="1" max="10000" value={sample.pageCount ?? ""} onChange={e => update(sample.id, { pageCount: e.target.value ? Number(e.target.value) : undefined })} />
+              <input type="number" min="1" max="10000" value={sample.pageCount ?? ""} onChange={e => update(sample.id, { pageCount: e.target.value ? Number(e.target.value) : undefined, previewPages: undefined })} />
             </label>
             <label>
               PDF size in bytes (optional)
@@ -128,7 +130,7 @@ export default function SampleLibraryEditor({
                 rows={4}
                 value={sample.previews.join("\n")}
                 onChange={(e) =>
-                  update(sample.id, { previews: e.target.value.split(/\r?\n/) })
+                  update(sample.id, { previews: e.target.value.split(/\r?\n/), previewLabels: undefined, previewPages: undefined })
                 }
                 placeholder="https://renderline.pk/…/page-1.png"
               />

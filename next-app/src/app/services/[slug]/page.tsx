@@ -58,7 +58,7 @@ export default async function ServicePage({
       .filter((i) => workMatches(i, s.category))
       .slice(0, 4),
     number = publicWhatsAppNumber(c?.contact_whatsapp);
-  const publishedWorking = resolveDrawingSamples(c?.drawing_samples, bundledSamples).some(sample => sample.discipline === "working");
+  const publishedWorking = resolveDrawingSamples(c?.drawing_samples, bundledSamples).some(sample => sample.discipline === "working" || sample.discipline === "booklet");
   const displayTitle: Record<string, [string, string]> = {
     "house-plans": ["A home,", "well planned."],
     "front-elevation": ["Your home.", "In a new light."],

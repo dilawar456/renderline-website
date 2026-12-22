@@ -1,12 +1,14 @@
 export type DrawingSample = {
   id: string;
   title: string;
-  discipline: "working" | "structure" | "submission";
+  discipline: "booklet" | "working" | "mep" | "structure" | "submission";
   marla: number;
   level: string;
   description: string;
   pdf: string;
   previews: string[];
+  previewLabels?: string[];
+  previewPages?: number[];
   pageCount?: number;
   fileSizeBytes?: number;
 };
@@ -49,7 +51,7 @@ export function validSamples(value: unknown): value is DrawingSample[] {
         typeof s.title === "string" &&
         s.title.trim().length > 0 &&
         s.title.length <= 200 &&
-        ["working", "structure", "submission"].includes(s.discipline) &&
+        ["booklet", "working", "mep", "structure", "submission"].includes(s.discipline) &&
         typeof s.marla === "number" &&
         s.marla > 0 &&
         s.marla <= 1000 &&
@@ -64,7 +66,9 @@ export function validSamples(value: unknown): value is DrawingSample[] {
         Array.isArray(s.previews) &&
         s.previews.length >= 1 &&
         s.previews.length <= 40 &&
-        s.previews.every(safeSampleUrl),
+        s.previews.every(safeSampleUrl) &&
+        (s.previewLabels === undefined || (Array.isArray(s.previewLabels) && s.previewLabels.length === s.previews.length && s.previewLabels.every((label: unknown) => typeof label === "string" && label.trim().length > 0 && label.length <= 150))) &&
+        (s.previewPages === undefined || (Array.isArray(s.previewPages) && s.previewPages.length === s.previews.length && new Set(s.previewPages).size === s.previewPages.length && s.previewPages.every((n: number) => Number.isInteger(n) && n >= 1 && n <= (s.pageCount || 10000)))),
     )
   );
 }

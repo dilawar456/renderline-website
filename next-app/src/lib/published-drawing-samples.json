@@ -2,10 +2,10 @@
   {
     "id": "working-1-kanal-residential",
     "title": "1 Kanal Residential Construction Drawing Booklet",
-    "discipline": "working",
+    "discipline": "booklet",
     "marla": 20,
     "level": "Ground + First + Second floor",
-    "description": "Anonymized 30-page sample: 3D elevation, site plan, furniture layouts, architectural working plans, door/window schedule, front elevation and sections, construction details, electrical, plumbing and drainage. Presentation sample only; not for construction or authority approval.",
+    "description": "Ground, first and second floor layouts and dimensioned plans, front elevation, door/window schedules, building section, construction details, electrical, plumbing and drainage.",
     "pdf": "https://renderline.pk/assets/drawing-samples/2026-12-22/working-1-kanal-residential.pdf",
     "previews": [
       "https://renderline.pk/assets/drawing-samples/2026-12-22/working-1-kanal-residential-01.webp",
@@ -19,15 +19,37 @@
       "https://renderline.pk/assets/drawing-samples/2026-12-22/working-1-kanal-residential-26.webp"
     ],
     "pageCount": 30,
-    "fileSizeBytes": 6447984
+    "fileSizeBytes": 6447984,
+    "previewLabels": [
+      "Booklet cover",
+      "3D front elevation",
+      "Ground floor furniture layout",
+      "Ground floor working plan",
+      "Front elevation working detail",
+      "Building section",
+      "Ground floor electrical plan",
+      "Ground floor plumbing plan",
+      "Ground floor drainage plan"
+    ],
+    "previewPages": [
+      1,
+      2,
+      4,
+      7,
+      11,
+      14,
+      18,
+      21,
+      26
+    ]
   },
   {
     "id": "working-architecture-25x45",
-    "title": "Architectural working drawing sample",
+    "title": "Architectural working drawings",
     "discipline": "working",
     "marla": 5,
     "level": "Ground + First + other detail sheets",
-    "description": "Anonymized excerpt from RenderLine Studio construction drawing samples. 25 x 45 ft (5 marla at 225 sq ft/marla). Sample only, not for construction or authority approval.",
+    "description": "25 × 45 ft plot (5 marla at 225 sq ft/marla). Furniture layout, dimensioned ground and first floor plans, door/window schedule, front elevation detail and building section.",
     "pdf": "https://renderline.pk/assets/drawing-samples/2026-12-22/working-architecture-25x45.pdf",
     "previews": [
       "https://renderline.pk/assets/drawing-samples/2026-12-22/working-architecture-25x45-01.webp",
@@ -38,15 +60,31 @@
       "https://renderline.pk/assets/drawing-samples/2026-12-22/working-architecture-25x45-06.webp"
     ],
     "pageCount": 6,
-    "fileSizeBytes": 1464513
+    "fileSizeBytes": 1464513,
+    "previewLabels": [
+      "Furniture layout",
+      "Ground floor dimensioned plan",
+      "First floor dimensioned plan",
+      "Door and window schedule",
+      "Front elevation detail",
+      "Building section"
+    ],
+    "previewPages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ]
   },
   {
     "id": "working-mep-25x45",
-    "title": "Electrical, plumbing and drainage sample",
-    "discipline": "working",
+    "title": "Electrical, plumbing & drainage drawings",
+    "discipline": "mep",
     "marla": 5,
     "level": "Ground floor service drawings",
-    "description": "Anonymized excerpt from RenderLine Studio construction drawing samples. 25 x 45 ft (5 marla at 225 sq ft/marla). Sample only, not for construction or authority approval.",
+    "description": "25 × 45 ft plot (5 marla at 225 sq ft/marla). Ground-floor electrical points, plumbing/public health and sewerage layouts.",
     "pdf": "https://renderline.pk/assets/drawing-samples/2026-12-22/working-mep-25x45.pdf",
     "previews": [
       "https://renderline.pk/assets/drawing-samples/2026-12-22/working-mep-25x45-01.webp",
@@ -54,6 +92,16 @@
       "https://renderline.pk/assets/drawing-samples/2026-12-22/working-mep-25x45-03.webp"
     ],
     "pageCount": 3,
-    "fileSizeBytes": 689687
+    "fileSizeBytes": 689687,
+    "previewLabels": [
+      "Electrical layout",
+      "Plumbing / public health layout",
+      "Sewerage layout"
+    ],
+    "previewPages": [
+      1,
+      2,
+      3
+    ]
   }
 ]
