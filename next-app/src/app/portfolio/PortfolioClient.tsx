@@ -5,7 +5,7 @@ import Image from "@/components/studio/RenderImage";
 import Link from "next/link";
 import { X, ChevronLeft, ChevronRight, ArrowUpRight, Files } from "lucide-react";
 import VideoPreview from "@/components/studio/VideoPreview";
-import { PORTFOLIO_CATEGORIES, workMatches } from "@/lib/services";
+import { PORTFOLIO_CATEGORIES, workMatches, portfolioDescription } from "@/lib/services";
 
 interface PortfolioItem {
   id: string | number;
@@ -14,6 +14,7 @@ interface PortfolioItem {
   full_url: string;
   category?: string;
   is_pinned?: boolean;
+  curated?: boolean;
 }
 
 interface Video {
@@ -30,7 +31,7 @@ interface Props {
   initialFilter?: string;
 }
 
-const FILTERS = PORTFOLIO_CATEGORIES;
+const FILTERS = [PORTFOLIO_CATEGORIES[0], {key:"recent", label:"New additions"}, ...PORTFOLIO_CATEGORIES.slice(1)];
 
 export default function PortfolioClient({
   items,
@@ -40,7 +41,7 @@ export default function PortfolioClient({
   initialFilter,
 }: Props) {
   const [filter, setFilter] = useState(
-    PORTFOLIO_CATEGORIES.some((c) => c.key === initialFilter)
+    FILTERS.some((c) => c.key === initialFilter)
       ? initialFilter!
       : "all",
   );
@@ -60,6 +61,8 @@ export default function PortfolioClient({
   let displayItems =
     filter === "all"
       ? items
+      : filter === "recent"
+        ? items.filter(i => i.curated)
       : filter === "animation"
         ? []
         : items.filter((i) => workMatches(i, filter));
@@ -177,7 +180,7 @@ export default function PortfolioClient({
     <div className="rl-site edition-portfolio">
       <section className="premium-portfolio-header">
         <div className="rl-shell">
-          <div className="edition-archive-title"><div><Link className="edition-back" href="/">RenderLine Studio / Portfolio</Link><h1>An archive of<br />imagined spaces.</h1></div><aside><p>Floor plans, front elevations, interiors and commercial spaces. Explore real work from the studio.</p><div><span><strong>{items.length}</strong>visualizations</span><span><strong>{videos.length}</strong>walkthrough films</span></div></aside></div>
+          <div className="edition-archive-title"><div><Link className="edition-back" href="/">RenderLine Studio / Portfolio</Link><h1>An archive of<br />imagined spaces.</h1></div><aside><p>Floor plans, front elevations, interiors and commercial spaces. Explore real work from the studio. <Link className="rl-text-link" href="/drawing-samples">Browse technical drawing samples <ArrowUpRight size={15} aria-hidden="true" /></Link></p><div><span><strong>{items.length}</strong>visualizations</span><span><strong>{videos.length}</strong>walkthrough films</span></div></aside></div>
           <div className="rl-filter-row">
             {FILTERS.map((f) => {
               const count =
@@ -185,6 +188,8 @@ export default function PortfolioClient({
                   ? videos.length
                   : f.key === "all"
                     ? items.length
+                    : f.key === "recent"
+                      ? items.filter(i => i.curated).length
                     : items.filter((i) => workMatches(i, f.key)).length;
               return (
                 <button
@@ -213,7 +218,7 @@ export default function PortfolioClient({
                     className="studio-portfolio-tile"
                     onClick={() => openLightbox(idx)}
                     role="button"
-                    aria-label={`Open visualization ${idx + 1}`}
+                    aria-label={`Open ${portfolioDescription(item)} (${idx + 1} of ${displayItems.length})`}
                     tabIndex={0}
                     onKeyDown={(e) => {
                       if (e.key === "Enter" || e.key === " ") {
@@ -224,12 +229,12 @@ export default function PortfolioClient({
                   >
                     <div className="edition-portfolio-media"><Image
                       src={item.image_url}
-                      alt={`RenderLine ${item.category || "architectural"} visualization`}
+                      alt={portfolioDescription(item)}
                       fill
                       className="object-cover  "
-                      sizes="(max-width:700px) 45vw, (max-width:1100px) 45vw, 30vw"
+                      sizes="(max-width:700px) calc((100vw - 60px) / 2), (max-width:1500px) calc((100vw - 132px) / 3), 420px"
                       loading={idx < 2 ? "eager" : "lazy"}
-                    /></div><div className="edition-portfolio-caption"><span>{FILTERS.find(f=>f.key !== "all" && workMatches(item,f.key))?.label || "Visualization"}</span><span aria-hidden="true">↗</span></div>
+                    /></div><div className="edition-portfolio-caption"><span>{item.curated ? portfolioDescription(item) : PORTFOLIO_CATEGORIES.find(f=>f.key !== "all" && workMatches(item,f.key))?.label || "Visualization"}</span><ArrowUpRight size={17} strokeWidth={1.5} aria-hidden="true" /></div>
                   </div>
                 ))}
               </div>
@@ -237,10 +242,10 @@ export default function PortfolioClient({
               <div className="studio-gallery-empty">
                 <Files size={32} strokeWidth={1.3} aria-hidden="true" />
                 <p className="text-lg">
-                  No public drawing samples are published in this category yet.
+                  {filter === "working" ? "Browse technical PDF samples in the drawing library." : "No public visualizations match this category yet."}
                 </p>
                 <Link className="rl-text-link" href="/drawing-samples">
-                  Request a relevant drawing sample
+                  {filter === "working" ? "View drawing sample library" : "Browse other services and samples"}
                 </Link>
               </div>
             )}
@@ -294,16 +299,16 @@ export default function PortfolioClient({
         <div ref={lightboxRef} className="studio-lightbox" onClick={closeLightbox} role="dialog" aria-modal="true" aria-label="Portfolio visualization">
           <div className="studio-lightbox-shell" onClick={event=>event.stopPropagation()}>
             <header className="studio-lightbox-header">
-              <div><span>RenderLine Studio</span><h2>{FILTERS.find(f=>f.key!=="all" && workMatches(displayItems[lightboxIndex],f.key))?.label || "Architectural visualization"}</h2></div>
+              <div><span>RenderLine Studio</span><h2>{portfolioDescription(displayItems[lightboxIndex])}</h2></div>
               <button ref={closeButtonRef} type="button" onClick={closeLightbox} aria-label="Close image"><X size={23} strokeWidth={1.5} aria-hidden="true" /></button>
             </header>
             <div className="studio-lightbox-image">
-              <Image src={displayItems[lightboxIndex].full_url} alt={`RenderLine ${displayItems[lightboxIndex].category || "architectural"} visualization`} fill className="object-contain" priority sizes="90vw" />
+              <Image src={displayItems[lightboxIndex].full_url} alt={portfolioDescription(displayItems[lightboxIndex])} fill className="object-contain" loading="eager" sizes="(max-width:700px) 95vw, (max-width:1500px) 90vw, 1350px" />
             </div>
             <footer className="studio-lightbox-footer">
               <span className="studio-lightbox-count" aria-live="polite"><strong>{lightboxIndex+1}</strong> / {displayItems.length}</span>
               <div className="studio-lightbox-controls"><button type="button" onClick={prevImage} aria-label="Previous image"><ChevronLeft size={22} strokeWidth={1.6} aria-hidden="true" /></button><button type="button" onClick={nextImage} aria-label="Next image"><ChevronRight size={22} strokeWidth={1.6} aria-hidden="true" /></button></div>
-              <Link href={`/portfolio/${displayItems[lightboxIndex].id}`} className="rl-button">View project<ArrowUpRight size={16} aria-hidden="true" /></Link>
+              <div className="rl-archive-lightbox-actions"><a href={displayItems[lightboxIndex].full_url} className="rl-text-link" target="_blank" rel="noopener noreferrer">Full-size image</a><Link href={`/portfolio/${displayItems[lightboxIndex].id}`} className="rl-button">View project<ArrowUpRight size={16} aria-hidden="true" /></Link></div>
             </footer>
           </div>
         </div>

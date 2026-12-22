@@ -2,7 +2,7 @@ import StructuredData from "@/components/studio/StructuredData";
 import { SITE_URL } from "@/lib/site-url";
 import { publicMetadata } from "@/lib/seo";
 import type { Metadata } from "next";
-import Image from "next/image";
+import Image from "@/components/studio/RenderImage";
 import Link from "next/link";
 import {
   ClientPathways,
@@ -35,13 +35,12 @@ export default async function HomePage() {
   const items = work || [],
     number = publicWhatsAppNumber(content?.contact_whatsapp);
   const heroItem = items.find(i => Number(i.id) === 187) || items.find(i => i.category?.includes("exterior"));
-  const hero = heroItem ? { image: optimizeCloudinaryUrl(heroItem.image_url, 1800), mobileImage: optimizeCloudinaryUrl(heroItem.image_url, 850) } : null;
+  const hero = heroItem ? optimizeCloudinaryUrl(heroItem.image_url, 1800) : null;
   return (
     <div className="rl-site mission-home">
       <section className="studio-single-hero" id="home" data-hero="single" aria-label="RenderLine architectural design and visualization">
         {hero && <picture>
-          <source media="(max-width:700px)" srcSet={hero.mobileImage} />
-          <Image src={hero.image} alt="Residential front elevation by RenderLine Studio" fill unoptimized loading="eager" fetchPriority="high" sizes="100vw" />
+          <Image src={hero} alt="Residential front elevation by RenderLine Studio" fill loading="eager" fetchPriority="high" sizes="(max-width:700px) 100vw, 53vw" />
         </picture>}
         <div className="studio-hero-copy rl-shell">
           <h1>Architecture,<br /><em>made visible.</em></h1>

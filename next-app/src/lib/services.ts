@@ -164,3 +164,21 @@ export function serviceHref(category: string) {
       "exterior-visualization")
   );
 }
+
+/** A curated public title is deliberately prefixed by its anonymous category.
+ * Historical raw file names may identify clients; do not expose those as copy.
+ */
+export function portfolioDescription(item: PublicWork): string {
+  const title = item.title?.trim() || "";
+  if (/^(?:Residential exterior|Interior|Commercial|Front elevation|Floor plan|Working drawing): [^/\\]{5,100}$/i.test(title) &&
+      !/\.(?:jpe?g|png|webp|pdf|skp|dwg)$/i.test(title)) return title;
+  if (/neo[ -]?classic(?:al)? elevation/i.test(title)) return "Neoclassical front elevation";
+  if (/final render with lawn & garage/i.test(title)) return "Residential exterior with lawn and garage";
+  if (workMatches(item, "elevation")) return "Residential front elevation";
+  if (workMatches(item, "floorplan")) return "Architectural floor-plan study";
+  if (workMatches(item, "working")) return "Architectural working drawing";
+  if (workMatches(item, "interior")) return "Interior visualization";
+  if (workMatches(item, "commercial")) return "Commercial architectural visualization";
+  if (workMatches(item, "exterior")) return "Residential exterior visualization";
+  return "Architectural visualization";
+}

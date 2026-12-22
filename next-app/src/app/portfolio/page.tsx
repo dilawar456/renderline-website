@@ -31,7 +31,7 @@ export default async function PortfolioPage({searchParams}:{searchParams:Promise
     const optimizedItems = allItems.map(item => ({
         ...item,
         image_url: optimizeCloudinaryUrl(item.image_url, 800),
-        full_url: optimizeCloudinaryUrl(item.image_url, 1800),
+        full_url: optimizeCloudinaryUrl(item.image_url, 3840),
     }));
 
     return <PortfolioClient items={optimizedItems} videos={videos} order={order} pinned={pinned} initialFilter={query.category} />;

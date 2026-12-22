@@ -213,9 +213,7 @@ export function HomeServiceIndex({ pricing: p }: { pricing: Pricing }) {
         <p>
           PKR guide rates. Scope and deliverables confirmed in your quotation.
         </p>
-        <Link className="rl-text-link" href="/pricing#budget-estimator">
-          Estimate my budget
-        </Link>
+        <div className="rl-actions"><Link className="rl-text-link" href="/drawing-samples">View working drawing samples <ArrowUpRight size={16} aria-hidden="true" /></Link><Link className="rl-text-link" href="/pricing#budget-estimator">Estimate my budget</Link></div>
       </div>
     </section>
   );

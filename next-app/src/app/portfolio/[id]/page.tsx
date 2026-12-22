@@ -8,7 +8,7 @@ import {
   getSiteContent,
   optimizeCloudinaryUrl,
 } from "@/lib/public-data";
-import { PORTFOLIO_CATEGORIES, serviceHref, workMatches } from "@/lib/services";
+import { PORTFOLIO_CATEGORIES, serviceHref, workMatches, portfolioDescription } from "@/lib/services";
 import { publicWhatsAppNumber } from "@/lib/public-contact";
 import EnquiryLink from "@/components/studio/EnquiryLink";
 export const revalidate = 60;
@@ -21,11 +21,10 @@ export async function generateMetadata({
   const { data: items } = await getPortfolioItems();
   const item = items?.find(i => String(i.id) === id);
   if (!item) notFound();
-  const label = PORTFOLIO_CATEGORIES.find(c => c.key !== "all" && workMatches(item, c.key))?.label || "Architectural visualization";
   return publicMetadata({
-    title: label + " - Portfolio example " + id,
+    title: portfolioDescription(item) + " - Portfolio",
     description:
-      "A genuine RenderLine portfolio visualization. Discuss a similar design and review service scope.",
+      `${portfolioDescription(item)} by RenderLine Studio. Discuss a similar design and review service scope.`,
     alternates: { canonical: "/portfolio/" + id },
   });
 }
@@ -56,7 +55,7 @@ export default async function ProjectPage({
         <Link className="rl-text-link" href={"/portfolio?category=" + category}>
           Back to {label.toLowerCase()}
         </Link>
-        <div className="edition-project-title"><div><span className="atelier-label">RenderLine portfolio study</span><h1>{label}.</h1></div><Link className="rl-button" href={"/start-project?service=" + serviceHref(category).replace("/services/", "")}>Plan a similar project ↗</Link></div>
+        <div className="edition-project-title"><div><span className="atelier-label">RenderLine portfolio study</span><h1>{portfolioDescription(item)}.</h1></div><Link className="rl-button" href={"/start-project?service=" + serviceHref(category).replace("/services/", "")}>Plan a similar project ↗</Link></div>
         <p>
           A RenderLine portfolio example. Share the features you like so we can
           quote a project-specific scope.
@@ -64,14 +63,14 @@ export default async function ProjectPage({
       </section>
       <div className="rl-shell atelier-project-canvas">
         <a
-          href={item.image_url}
+          href={optimizeCloudinaryUrl(item.image_url, 3840)}
           target="_blank"
           rel="noopener noreferrer"
           aria-label="Open full-resolution portfolio image"
         >
           <Image
             src={optimizeCloudinaryUrl(item.image_url, 1800)}
-            alt={`RenderLine ${label.toLowerCase()} portfolio visualization`}
+            alt={portfolioDescription(item)}
             width={1800}
             height={1200}
             sizes="90vw"
@@ -82,10 +81,11 @@ export default async function ProjectPage({
               objectFit: "contain",
               background: "var(--ui-panel)",
             }}
-            priority
+            loading="eager"
+            fetchPriority="high"
           />
         </a>
-        <p className="rl-note edition-image-hint">Select the image to open the full-resolution original.</p>
+        <p className="rl-note edition-image-hint">Select the image to open a high-resolution view.</p>
       </div>
       <section className="rl-section rl-shell rl-deliverables">
         <div>
@@ -125,7 +125,7 @@ export default async function ProjectPage({
                   <Image
                     src={optimizeCloudinaryUrl(i.image_url, 750)}
                     fill
-                    alt={`Related ${label.toLowerCase()} example`}
+                    alt={portfolioDescription(i)}
                     sizes="(max-width:600px) 45vw, 30vw"
                   />
                 </Link>

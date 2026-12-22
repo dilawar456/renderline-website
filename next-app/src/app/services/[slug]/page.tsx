@@ -6,6 +6,8 @@ import { notFound } from "next/navigation";
 import Image from "@/components/studio/RenderImage";
 import Link from "next/link";
 import { SERVICES, workMatches } from "@/lib/services";
+import { resolveDrawingSamples } from "@/lib/drawing-samples";
+import { bundledSamples } from "@/lib/bundled-samples";
 import { servicePrice } from "@/lib/service-price";
 import { getPricing } from "@/lib/public-data";
 import {
@@ -56,6 +58,7 @@ export default async function ServicePage({
       .filter((i) => workMatches(i, s.category))
       .slice(0, 4),
     number = publicWhatsAppNumber(c?.contact_whatsapp);
+  const publishedWorking = resolveDrawingSamples(c?.drawing_samples, bundledSamples).some(sample => sample.discipline === "working");
   const displayTitle: Record<string, [string, string]> = {
     "house-plans": ["A home,", "well planned."],
     "front-elevation": ["Your home.", "In a new light."],
@@ -185,9 +188,9 @@ export default async function ServicePage({
             </h2>
             <Link
               className="rl-text-link"
-              href={"/portfolio?category=" + s.category}
+              href={s.category === "working" ? "/drawing-samples" : "/portfolio?category=" + s.category}
             >
-              View this category
+              {s.category === "working" ? "Browse sample PDFs" : "View this category"}
             </Link>
           </div>
           {s.category === "animation" ? (
@@ -215,15 +218,13 @@ export default async function ServicePage({
             </div>
           ) : (
             <p>
-              No public working-drawing PDF is published yet. Request a relevant
-              sample; the sample library will list real documents and page
-              previews when provided.
+              {publishedWorking ? "Explore our published working-drawing PDF samples with page previews, plot sizes and layout information." : "Request a relevant working-drawing sample for your plot."}{" "}<Link className="rl-text-link" href="/drawing-samples">Open drawing sample library</Link>.
             </p>
           )}
           {s.category === "floorplan" && (
             <p className="rl-note">
               These published examples are 3D floor-plan studies. Ask for a
-              dimensioned 2D drawing sample separately.
+              dimensioned 2D drawing sample separately in the <Link className="rl-text-link" href="/drawing-samples">drawing library</Link>.
             </p>
           )}
         </div>

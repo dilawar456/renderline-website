@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { safeSampleUrl, validSamples } from "../src/lib/drawing-samples.ts";
+import { safeSampleUrl, validSamples, resolveDrawingSamples, serializeDrawingSamples, publicSampleAssetUrl } from "../src/lib/drawing-samples.ts";
 test("sample library accepts only approved studio hosts and public HTTPS URLs", () => {
   assert.equal(safeSampleUrl("javascript:alert(1)"), false);
   assert.equal(safeSampleUrl("https://example.com/private.pdf"), false);
@@ -71,4 +71,21 @@ test("a sample cannot be published without a real label or with duplicate identi
   assert.equal(validSamples([{ ...good, level: "" }]), false);
   assert.equal(validSamples([good, { ...good }]), false);
   assert.equal(validSamples([good, { ...good, id: "two" }]), true);
+});
+
+test("sample optional PDF metadata can be given when verified, but invalid values cannot be published",()=>{
+ const sample={id:"file",title:"Approved sample",discipline:"working",marla:5,level:"Ground floor",description:"Approved drawings",pdf:"https://renderline.pk/sample.pdf",previews:["https://renderline.pk/preview.jpg"]};
+ assert.equal(validSamples([{...sample,pageCount:12,fileSizeBytes:356400}]),true);
+ assert.equal(validSamples([{...sample,pageCount:0}]),false);
+ assert.equal(validSamples([{...sample,fileSizeBytes:-1}]),false);
+});
+
+test("bundled sample library is a fallback only before an explicit owner save",()=>{
+ const sample={id:"file",title:"Approved sample",discipline:"working",marla:5,level:"Ground floor",description:"Approved drawings",pdf:"https://renderline.pk/assets/drawing-samples/2026-12-22/sample.pdf",previews:["https://renderline.pk/preview.jpg"]};
+ assert.deepEqual(resolveDrawingSamples([], [sample]), [sample]);
+ assert.deepEqual(resolveDrawingSamples([{...sample,id:"owner"}], [sample]), [{...sample,id:"owner"}]);
+ assert.deepEqual(resolveDrawingSamples(serializeDrawingSamples([]), [sample]), []);
+ assert.deepEqual(resolveDrawingSamples([{foo:"invalid"}], [sample]), []);
+ assert.equal(publicSampleAssetUrl(sample.pdf),"/assets/drawing-samples/2026-12-22/sample.pdf");
+ assert.equal(publicSampleAssetUrl("https://example.org/assets/drawing-samples/2026-12-22/sample.pdf"), "https://example.org/assets/drawing-samples/2026-12-22/sample.pdf");
 });

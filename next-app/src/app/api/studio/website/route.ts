@@ -3,7 +3,8 @@ import { revalidatePath, revalidateTag } from "next/cache";
 import { studioSession, apiError } from "@/lib/studio-server";
 import { getPricing } from "@/lib/pricing-server";
 import { validatePricing } from "@/lib/pricing";
-import { validSamples } from "@/lib/drawing-samples";
+import { validSamples, resolveDrawingSamples, serializeDrawingSamples } from "@/lib/drawing-samples";
+import { bundledSamples } from "@/lib/bundled-samples";
 import { readJsonObject } from "@/lib/http-security";
 import { supabase } from "@/lib/supabase";
 export async function GET(request: Request) {
@@ -20,9 +21,7 @@ export async function GET(request: Request) {
     return Response.json(
       {
         pricing,
-        samples: validSamples(data?.drawing_samples)
-          ? data.drawing_samples
-          : [],
+        samples: resolveDrawingSamples(data?.drawing_samples, bundledSamples),
       },
       { headers: { "Cache-Control": "no-store" } },
     );
@@ -56,7 +55,7 @@ export async function PATCH(request: Request) {
       throw new Error("503:Website content record is unavailable.");
     const { data: savedRow, error } = await db
       .from("site_content")
-      .update({ pricing_config: body.pricing, drawing_samples: body.samples })
+      .update({ pricing_config: body.pricing, drawing_samples: serializeDrawingSamples(body.samples) })
       .eq("id", row.id)
       .select("id")
       .single();

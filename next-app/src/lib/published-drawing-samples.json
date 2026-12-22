@@ -1,0 +1,59 @@
+[
+  {
+    "id": "working-1-kanal-residential",
+    "title": "1 Kanal Residential Construction Drawing Booklet",
+    "discipline": "working",
+    "marla": 20,
+    "level": "Ground + First + Second floor",
+    "description": "Anonymized 30-page sample: 3D elevation, site plan, furniture layouts, architectural working plans, door/window schedule, front elevation and sections, construction details, electrical, plumbing and drainage. Presentation sample only; not for construction or authority approval.",
+    "pdf": "https://renderline.pk/assets/drawing-samples/2026-12-22/working-1-kanal-residential.pdf",
+    "previews": [
+      "https://renderline.pk/assets/drawing-samples/2026-12-22/working-1-kanal-residential-01.webp",
+      "https://renderline.pk/assets/drawing-samples/2026-12-22/working-1-kanal-residential-02.webp",
+      "https://renderline.pk/assets/drawing-samples/2026-12-22/working-1-kanal-residential-04.webp",
+      "https://renderline.pk/assets/drawing-samples/2026-12-22/working-1-kanal-residential-07.webp",
+      "https://renderline.pk/assets/drawing-samples/2026-12-22/working-1-kanal-residential-11.webp",
+      "https://renderline.pk/assets/drawing-samples/2026-12-22/working-1-kanal-residential-14.webp",
+      "https://renderline.pk/assets/drawing-samples/2026-12-22/working-1-kanal-residential-18.webp",
+      "https://renderline.pk/assets/drawing-samples/2026-12-22/working-1-kanal-residential-21.webp",
+      "https://renderline.pk/assets/drawing-samples/2026-12-22/working-1-kanal-residential-26.webp"
+    ],
+    "pageCount": 30,
+    "fileSizeBytes": 6447984
+  },
+  {
+    "id": "working-architecture-25x45",
+    "title": "Architectural working drawing sample",
+    "discipline": "working",
+    "marla": 5,
+    "level": "Ground + First + other detail sheets",
+    "description": "Anonymized excerpt from RenderLine Studio construction drawing samples. 25 x 45 ft (5 marla at 225 sq ft/marla). Sample only, not for construction or authority approval.",
+    "pdf": "https://renderline.pk/assets/drawing-samples/2026-12-22/working-architecture-25x45.pdf",
+    "previews": [
+      "https://renderline.pk/assets/drawing-samples/2026-12-22/working-architecture-25x45-01.webp",
+      "https://renderline.pk/assets/drawing-samples/2026-12-22/working-architecture-25x45-02.webp",
+      "https://renderline.pk/assets/drawing-samples/2026-12-22/working-architecture-25x45-03.webp",
+      "https://renderline.pk/assets/drawing-samples/2026-12-22/working-architecture-25x45-04.webp",
+      "https://renderline.pk/assets/drawing-samples/2026-12-22/working-architecture-25x45-05.webp",
+      "https://renderline.pk/assets/drawing-samples/2026-12-22/working-architecture-25x45-06.webp"
+    ],
+    "pageCount": 6,
+    "fileSizeBytes": 1464513
+  },
+  {
+    "id": "working-mep-25x45",
+    "title": "Electrical, plumbing and drainage sample",
+    "discipline": "working",
+    "marla": 5,
+    "level": "Ground floor service drawings",
+    "description": "Anonymized excerpt from RenderLine Studio construction drawing samples. 25 x 45 ft (5 marla at 225 sq ft/marla). Sample only, not for construction or authority approval.",
+    "pdf": "https://renderline.pk/assets/drawing-samples/2026-12-22/working-mep-25x45.pdf",
+    "previews": [
+      "https://renderline.pk/assets/drawing-samples/2026-12-22/working-mep-25x45-01.webp",
+      "https://renderline.pk/assets/drawing-samples/2026-12-22/working-mep-25x45-02.webp",
+      "https://renderline.pk/assets/drawing-samples/2026-12-22/working-mep-25x45-03.webp"
+    ],
+    "pageCount": 3,
+    "fileSizeBytes": 689687
+  }
+]

@@ -102,6 +102,14 @@ export default function SampleLibraryEditor({
                 placeholder="Describe the actual included sheets and layout option."
               />
             </label>
+            <label>
+              PDF page count (optional)
+              <input type="number" min="1" max="10000" value={sample.pageCount ?? ""} onChange={e => update(sample.id, { pageCount: e.target.value ? Number(e.target.value) : undefined })} />
+            </label>
+            <label>
+              PDF size in bytes (optional)
+              <input type="number" min="1" value={sample.fileSizeBytes ?? ""} onChange={e => update(sample.id, { fileSizeBytes: e.target.value ? Number(e.target.value) : undefined })} />
+            </label>
             <label className="rl-full">
               Complete sample PDF link
               <input

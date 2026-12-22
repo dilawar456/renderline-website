@@ -7,6 +7,8 @@ export type DrawingSample = {
   description: string;
   pdf: string;
   previews: string[];
+  pageCount?: number;
+  fileSizeBytes?: number;
 };
 export function safeSampleUrl(value: unknown): value is string {
   if (typeof value !== "string" || value.length > 2048) return false;
@@ -56,6 +58,8 @@ export function validSamples(value: unknown): value is DrawingSample[] {
         s.level.length <= 150 &&
         typeof s.description === "string" &&
         s.description.length <= 3000 &&
+        (s.pageCount === undefined || (Number.isInteger(s.pageCount) && s.pageCount > 0 && s.pageCount <= 10000)) &&
+        (s.fileSizeBytes === undefined || (Number.isSafeInteger(s.fileSizeBytes) && s.fileSizeBytes > 0)) &&
         safeSampleUrl(s.pdf) &&
         Array.isArray(s.previews) &&
         s.previews.length >= 1 &&
@@ -63,4 +67,27 @@ export function validSamples(value: unknown): value is DrawingSample[] {
         s.previews.every(safeSampleUrl),
     )
   );
+}
+
+/** The DB's legacy empty array is its default (no published library).
+ * An explicit empty owner save is represented by an object marker, so
+ * deleting the last sample never unexpectedly restores bundled examples.
+ * Existing nonempty arrays remain canonical and untouched.
+ */
+export function resolveDrawingSamples(value: unknown, bundled: DrawingSample[]): DrawingSample[] {
+  if (Array.isArray(value)) return value.length === 0 ? bundled : validSamples(value) ? value : [];
+  return value == null ? bundled : [];
+}
+export function serializeDrawingSamples(samples: DrawingSample[]) {
+  return samples.length ? samples : { version: 1, samples: [] };
+}
+/** Serve approved bundled assets from the current host for local preview and production. */
+export function publicSampleAssetUrl(value: string): string {
+  try {
+    const u = new URL(value);
+    if (u.protocol === "https:" && u.hostname === "renderline.pk" && u.pathname.startsWith("/assets/drawing-samples/2026-12-22/")) {
+      return u.pathname;
+    }
+  } catch {}
+  return value;
 }
