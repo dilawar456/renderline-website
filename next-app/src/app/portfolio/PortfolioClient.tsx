@@ -14,7 +14,6 @@ interface PortfolioItem {
   full_url: string;
   category?: string;
   is_pinned?: boolean;
-  curated?: boolean;
 }
 
 interface Video {
@@ -31,7 +30,7 @@ interface Props {
   initialFilter?: string;
 }
 
-const FILTERS = [PORTFOLIO_CATEGORIES[0], {key:"recent", label:"New additions"}, ...PORTFOLIO_CATEGORIES.slice(1)];
+const FILTERS = PORTFOLIO_CATEGORIES;
 
 export default function PortfolioClient({
   items,
@@ -61,8 +60,6 @@ export default function PortfolioClient({
   let displayItems =
     filter === "all"
       ? items
-      : filter === "recent"
-        ? items.filter(i => i.curated)
       : filter === "animation"
         ? []
         : items.filter((i) => workMatches(i, filter));
@@ -188,8 +185,6 @@ export default function PortfolioClient({
                   ? videos.length
                   : f.key === "all"
                     ? items.length
-                    : f.key === "recent"
-                      ? items.filter(i => i.curated).length
                     : items.filter((i) => workMatches(i, f.key)).length;
               return (
                 <button
@@ -234,7 +229,7 @@ export default function PortfolioClient({
                       className="object-cover  "
                       sizes="(max-width:700px) calc((100vw - 60px) / 2), (max-width:1500px) calc((100vw - 132px) / 3), 420px"
                       loading={idx < 2 ? "eager" : "lazy"}
-                    /></div><div className="edition-portfolio-caption"><span>{item.curated ? portfolioDescription(item) : PORTFOLIO_CATEGORIES.find(f=>f.key !== "all" && workMatches(item,f.key))?.label || "Visualization"}</span><ArrowUpRight size={17} strokeWidth={1.5} aria-hidden="true" /></div>
+                    /></div><div className="edition-portfolio-caption"><span>{PORTFOLIO_CATEGORIES.find(f=>f.key !== "all" && workMatches(item,f.key))?.label || "Visualization"}</span><ArrowUpRight size={17} strokeWidth={1.5} aria-hidden="true" /></div>
                   </div>
                 ))}
               </div>
