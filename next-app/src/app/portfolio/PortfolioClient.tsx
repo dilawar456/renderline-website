@@ -180,6 +180,17 @@ export default function PortfolioClient({
           <div className="edition-archive-title"><div><Link className="edition-back" href="/">RenderLine Studio / Portfolio</Link><h1>An archive of<br />imagined spaces.</h1></div><aside><p>Floor plans, front elevations, interiors and commercial spaces. Explore real work from the studio. <Link className="rl-text-link" href="/drawing-samples">Browse technical drawing samples <ArrowUpRight size={15} aria-hidden="true" /></Link></p><div><span><strong>{items.length}</strong>visualizations</span><span><strong>{videos.length}</strong>walkthrough films</span></div></aside></div>
           <div className="rl-filter-row">
             {FILTERS.map((f) => {
+              if (f.key === "working") {
+                return (
+                  <Link
+                    key={f.key}
+                    href="/drawing-samples"
+                    className="rl-text-link inline-flex min-h-11 shrink-0 items-center gap-1.5 whitespace-nowrap px-3 text-xs"
+                  >
+                    Drawing samples <ArrowUpRight size={14} aria-hidden="true" />
+                  </Link>
+                );
+              }
               const count =
                 f.key === "animation"
                   ? videos.length
